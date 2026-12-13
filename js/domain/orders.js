@@ -17,12 +17,16 @@
 
   const PAY_LABEL = {
     pending: 'Menunggu Pembayaran',
+    awaiting_verification: 'Menunggu Verifikasi',
+    rejected: 'Bukti Ditolak',
     paid: 'Berhasil',
     expired: 'Kedaluwarsa'
   };
 
   const HIST_LABEL = Object.assign({}, ORDER_LABEL, {
-    paid: 'Pembayaran berhasil',
+    payment_proof_uploaded: 'Bukti transfer diunggah pembeli',
+    payment_rejected: 'Bukti transfer ditolak admin',
+    paid: 'Pembayaran diverifikasi',
     reschedule_proposed: 'Usulan jadwal baru dari admin',
     reschedule_accepted: 'Jadwal baru disetujui pembeli',
     reschedule_rejected: 'Jadwal baru ditolak pembeli',
@@ -118,7 +122,7 @@
 
   function getPaymentBadgeClass(paymentStatus) {
     if (paymentStatus === 'paid') return 'badge--ok';
-    if (paymentStatus === 'expired') return 'badge--out';
+    if (paymentStatus === 'expired' || paymentStatus === 'rejected') return 'badge--out';
     return 'badge--warn';
   }
 
@@ -314,13 +318,88 @@
     if (order.orderStatus === 'cancelled') {
       return fail('Pesanan sudah dibatalkan, jadi tidak bisa dibayar.');
     }
-    if (order.paymentStatus !== 'pending') {
+    if (order.paymentStatus === 'paid') {
       return fail('Pesanan ini sudah dibayar.');
     }
 
     order.paymentStatus = 'paid';
     order.paidAt = toIso(nowMs);
     logHistory(order, 'paid', nowMs);
+    return { ok: true, order };
+  }
+
+  function uploadPaymentProof(appState, orderId, proofData, nowMs = Date.now()) {
+    const order = findOrder(appState, orderId);
+    if (!order) return fail('Pesanan tidak ditemukan.');
+
+    sweep(appState, nowMs);
+
+    if (order.orderStatus === 'cancelled') {
+      return fail('Pesanan sudah dibatalkan, jadi tidak bisa mengunggah bukti transfer.');
+    }
+    if (order.paymentStatus === 'paid') {
+      return fail('Pembayaran pesanan ini sudah diverifikasi.');
+    }
+    if (!proofData || !proofData.imageDataUrl) {
+      return fail('Pilih foto bukti transfer terlebih dahulu.');
+    }
+    if (!proofData.bankName || !proofData.bankAccountNumber) {
+      return fail('Pilih bank tujuan transfer terlebih dahulu.');
+    }
+
+    order.selectedBank = {
+      id: proofData.bankId || '',
+      bankName: proofData.bankName,
+      bankAccountNumber: proofData.bankAccountNumber,
+      bankAccountHolder: proofData.bankAccountHolder || ''
+    };
+    order.paymentProof = {
+      imageDataUrl: proofData.imageDataUrl,
+      fileName: proofData.fileName || 'bukti-transfer.jpg',
+      uploadedAt: toIso(nowMs)
+    };
+    order.paymentRejectionReason = null;
+    order.paymentStatus = 'awaiting_verification';
+    logHistory(order, 'payment_proof_uploaded', nowMs);
+    return { ok: true, order };
+  }
+
+  function adminVerifyPayment(appState, orderId, nowMs = Date.now()) {
+    const order = findOrder(appState, orderId);
+    if (!order) return fail('Pesanan tidak ditemukan.');
+    if (order.orderStatus === 'cancelled') {
+      return fail('Pesanan yang sudah dibatalkan tidak bisa diverifikasi.');
+    }
+    if (order.paymentStatus === 'paid') {
+      return fail('Pembayaran pesanan ini sudah diverifikasi.');
+    }
+
+    order.paymentStatus = 'paid';
+    order.paidAt = toIso(nowMs);
+    order.paymentVerifiedAt = toIso(nowMs);
+    order.paymentRejectionReason = null;
+    logHistory(order, 'paid', nowMs);
+    return { ok: true, order };
+  }
+
+  function adminRejectPayment(appState, orderId, reason, nowMs = Date.now()) {
+    const order = findOrder(appState, orderId);
+    if (!order) return fail('Pesanan tidak ditemukan.');
+    if (order.orderStatus === 'cancelled') {
+      return fail('Pesanan sudah dibatalkan.');
+    }
+    if (order.paymentStatus === 'paid') {
+      return fail('Pembayaran yang sudah terverifikasi tidak bisa ditolak.');
+    }
+
+    const cleanReason = String(reason || '').trim();
+    if (!cleanReason) {
+      return fail('Isi alasan penolakan bukti transfer.');
+    }
+
+    order.paymentStatus = 'rejected';
+    order.paymentRejectionReason = cleanReason;
+    logHistory(order, 'payment_rejected', nowMs);
     return { ok: true, order };
   }
 
@@ -548,6 +627,9 @@
   MinaCikal.orders = {
     create,
     pay,
+    uploadPaymentProof,
+    adminVerifyPayment,
+    adminRejectPayment,
     cancelByBuyer,
     sweep,
     restoreStock,

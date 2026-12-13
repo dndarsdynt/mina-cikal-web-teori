@@ -55,11 +55,12 @@
   }
 
   function needsAction(order) {
+    const waitingPaymentVerify = order.paymentStatus === 'awaiting_verification';
     const readyToConfirm =
       order.orderStatus === 'awaiting_confirmation' &&
       order.paymentStatus === 'paid' &&
       !ordersApi.proposalPending(order);
-    return readyToConfirm || order.needsFollowUp;
+    return waitingPaymentVerify || readyToConfirm || order.needsFollowUp;
   }
 
   const ORDER_GROUPS = {
@@ -74,7 +75,9 @@
     ],
     belum: [
       'Belum dibayar',
-      order => order.orderStatus === 'awaiting_confirmation' && order.paymentStatus === 'pending'
+      order =>
+        order.orderStatus === 'awaiting_confirmation' &&
+        ['pending', 'awaiting_verification', 'rejected'].includes(order.paymentStatus)
     ],
     selesai: ['Selesai', order => order.orderStatus === 'completed'],
     batal: ['Dibatalkan', order => order.orderStatus === 'cancelled']
@@ -258,6 +261,43 @@
         addressSectionEl.hidden = true;
       }
     }
+
+    const proofSectionEl = document.getElementById('detail-payment-proof-section');
+    const bankSelectedEl = document.getElementById('detail-bank-selected');
+    const proofImgWrapEl = document.getElementById('detail-proof-img-wrap');
+    const proofImgEl = document.getElementById('detail-proof-img');
+    const proofLinkEl = document.getElementById('detail-proof-link');
+    const proofStatusNoteEl = document.getElementById('detail-proof-status-note');
+
+    if (proofSectionEl) {
+      const hasBank = order.selectedBank && order.selectedBank.bankName;
+      const hasProof = order.paymentProof && (order.paymentProof.imageDataUrl || order.paymentProof.url);
+      if (hasBank || hasProof || order.paymentRejectionReason) {
+        proofSectionEl.hidden = false;
+        if (bankSelectedEl) {
+          bankSelectedEl.textContent = hasBank
+            ? `Bank tujuan: ${order.selectedBank.bankName} (${order.selectedBank.bankAccountNumber}) a.n. ${order.selectedBank.bankAccountHolder || 'Suhadi'}`
+            : 'Bank tujuan belum dipilih.';
+        }
+        if (hasProof && proofImgWrapEl && proofImgEl) {
+          const src = order.paymentProof.imageDataUrl || order.paymentProof.url;
+          proofImgEl.src = src;
+          if (proofLinkEl) proofLinkEl.href = src;
+          proofImgWrapEl.hidden = false;
+        } else if (proofImgWrapEl) {
+          proofImgWrapEl.hidden = true;
+        }
+        if (proofStatusNoteEl) {
+          proofStatusNoteEl.textContent = order.paymentRejectionReason
+            ? `Ditolak: ${order.paymentRejectionReason}`
+            : order.paymentStatus === 'paid'
+              ? 'Pembayaran telah diverifikasi.'
+              : 'Menunggu verifikasi admin.';
+        }
+      } else {
+        proofSectionEl.hidden = true;
+      }
+    }
   }
 
   function renderDetailTimeline(order) {
@@ -346,9 +386,19 @@
     const actionBlocks = [];
 
     if (currentStatus === 'awaiting_confirmation') {
-      if (!isPaid) {
+      if (order.paymentStatus === 'awaiting_verification') {
         actionBlocks.push(
-          '<p class="notice notice--warn">Pesanan belum dibayar. Pesanan baru dapat dikonfirmasi setelah pembeli menyelesaikan pembayaran.</p>'
+          '<p class="notice notice--warn">Pembeli telah mengunggah bukti transfer. Periksa bukti lalu verifikasi atau tolak.</p>'
+        );
+        actionBlocks.push(
+          '<button type="button" class="btn btn--primary btn--full" id="btn-verify-pay">Verifikasi Pembayaran (Terima)</button>'
+        );
+        actionBlocks.push(
+          '<button type="button" class="btn btn--danger btn--full" id="btn-reject-pay">Tolak Bukti Transfer</button>'
+        );
+      } else if (!isPaid) {
+        actionBlocks.push(
+          '<p class="notice notice--warn">Pesanan belum dibayar. Pesanan baru dapat dikonfirmasi setelah pembeli mengunggah bukti transfer dan diverifikasi.</p>'
         );
       } else if (hasPendingProposal) {
         actionBlocks.push(
@@ -496,6 +546,32 @@
     detailActionsContainer.addEventListener('click', event => {
       if (!activeOrder) return;
       const targetId = event.target.id;
+
+      if (targetId === 'btn-verify-pay') {
+        const result = ordersApi.adminVerifyPayment(appState, activeOrder.id);
+        if (result.ok) {
+          MinaCikal.repo.saveState(appState);
+          renderDetail(activeOrder);
+        } else if (detailMsgEl) {
+          detailMsgEl.textContent = result.reason;
+          detailMsgEl.hidden = false;
+        }
+        return;
+      }
+
+      if (targetId === 'btn-reject-pay') {
+        const reasonText = prompt('Masukkan alasan penolakan bukti transfer:', 'Bukti transfer tidak jelas atau nominal tidak sesuai.');
+        if (reasonText === null) return;
+        const result = ordersApi.adminRejectPayment(appState, activeOrder.id, reasonText);
+        if (result.ok) {
+          MinaCikal.repo.saveState(appState);
+          renderDetail(activeOrder);
+        } else if (detailMsgEl) {
+          detailMsgEl.textContent = result.reason;
+          detailMsgEl.hidden = false;
+        }
+        return;
+      }
 
       if (targetId === 'confirm') {
         const confirmDateEl = document.getElementById('cd');

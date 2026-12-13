@@ -10,6 +10,23 @@
     };
   }
 
+  function createDefaultBankAccounts() {
+    return [
+      {
+        id: 'bank-1',
+        bankName: 'BCA',
+        bankAccountNumber: '1234 5678 9012',
+        bankAccountHolder: 'Suhadi'
+      },
+      {
+        id: 'bank-2',
+        bankName: 'BRI',
+        bankAccountNumber: '0099 0100 1234 567',
+        bankAccountHolder: 'Suhadi'
+      }
+    ];
+  }
+
   function createDefaultBanners() {
     return {
       hero: {
@@ -63,6 +80,7 @@
       bankName: 'BCA',
       bankAccountNumber: '1234 5678 9012',
       bankAccountHolder: 'Suhadi',
+      bankAccounts: createDefaultBankAccounts(),
       banners: createDefaultBanners()
     };
   }
@@ -82,6 +100,7 @@
       bankName: 'BCA',
       bankAccountNumber: '1234 5678 9012',
       bankAccountHolder: 'Suhadi',
+      bankAccounts: createDefaultBankAccounts(),
       banners: createDefaultBanners()
     };
   }
@@ -290,7 +309,7 @@
       shippingZones: createDefaultShippingZones(),
       products: JSON.parse(JSON.stringify(BAK_CATALOG)),
       catalogSyncVersion: 3,
-      settingsSyncVersion: 3,
+      settingsSyncVersion: 4,
       customers: [
         {
           id: 'c-demo-1',
@@ -368,6 +387,7 @@
   MinaCikal.createDefaultSettings = createDefaultSettings;
   MinaCikal.createEmptySettings = createEmptySettings;
   MinaCikal.createDefaultShippingZones = createDefaultShippingZones;
+  MinaCikal.createDefaultBankAccounts = createDefaultBankAccounts;
   MinaCikal.BAK_CATALOG = BAK_CATALOG;
   MinaCikal.createDemoPreset = createDemoPreset;
 })(typeof window !== 'undefined' ? window : global);

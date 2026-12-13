@@ -306,6 +306,7 @@
 
   function initBankForm() {
     const bankForm = document.getElementById('bank-form');
+    const bankListEl = document.getElementById('bank-list');
     const bankMsgEl = document.getElementById('bank-msg');
     if (!bankForm) return;
 
@@ -313,13 +314,69 @@
     const bankAccNumInput = document.getElementById('bankAccountNumber');
     const bankAccHolderInput = document.getElementById('bankAccountHolder');
 
-    if (bankNameInput) bankNameInput.value = settings.bankName || 'BCA';
-    if (bankAccNumInput) {
-      bankAccNumInput.value = settings.bankAccountNumber || '1234 5678 9012';
+    if (!Array.isArray(settings.bankAccounts) || !settings.bankAccounts.length) {
+      settings.bankAccounts = [
+        {
+          id: 'bank-1',
+          bankName: settings.bankName || 'BCA',
+          bankAccountNumber: settings.bankAccountNumber || '1234 5678 9012',
+          bankAccountHolder: settings.bankAccountHolder || 'Suhadi'
+        }
+      ];
     }
-    if (bankAccHolderInput) {
+
+    function syncPrimaryBank() {
+      const first = settings.bankAccounts[0];
+      if (first) {
+        settings.bankName = first.bankName;
+        settings.bankAccountNumber = first.bankAccountNumber;
+        settings.bankAccountHolder = first.bankAccountHolder;
+      }
+    }
+
+    function renderBankList() {
+      if (!bankListEl) return;
+      bankListEl.innerHTML = settings.bankAccounts
+        .map(
+          b => `
+          <div class="bank-list-item">
+            <div>
+              <strong>${escapeHtml(b.bankName)}</strong> · <code>${escapeHtml(b.bankAccountNumber)}</code>
+              <span class="muted small" style="display:block;">a.n. ${escapeHtml(b.bankAccountHolder)}</span>
+            </div>
+            ${
+              settings.bankAccounts.length > 1
+                ? `<button type="button" class="btn btn--outline btn--sm" data-del-bank="${escapeHtml(b.id)}">Hapus</button>`
+                : '<span class="badge badge--neutral">Utama</span>'
+            }
+          </div>`
+        )
+        .join('');
+    }
+
+    if (bankListEl) {
+      bankListEl.addEventListener('click', event => {
+        const btn = event.target.closest('[data-del-bank]');
+        if (!btn) return;
+        const id = btn.dataset.delBank;
+        if (settings.bankAccounts.length <= 1) {
+          showStatusMessage(bankMsgEl, 'Minimal harus tersedia 1 rekening bank.', false);
+          return;
+        }
+        settings.bankAccounts = settings.bankAccounts.filter(b => b.id !== id);
+        syncPrimaryBank();
+        if (MinaCikal.repo.saveState()) {
+          renderBankList();
+          showStatusMessage(bankMsgEl, 'Rekening bank berhasil dihapus.', true);
+        }
+      });
+    }
+
+    if (bankAccHolderInput && !bankAccHolderInput.value) {
       bankAccHolderInput.value = settings.bankAccountHolder || 'Suhadi';
     }
+
+    renderBankList();
 
     bankForm.addEventListener('submit', event => {
       event.preventDefault();
@@ -353,12 +410,19 @@
         return;
       }
 
-      settings.bankName = bankName;
-      settings.bankAccountNumber = bankAccountNumber;
-      settings.bankAccountHolder = bankAccountHolder;
+      settings.bankAccounts.push({
+        id: 'bank-' + Date.now(),
+        bankName,
+        bankAccountNumber,
+        bankAccountHolder
+      });
+      syncPrimaryBank();
 
       if (MinaCikal.repo.saveState()) {
-        showStatusMessage(bankMsgEl, 'Pengaturan rekening bank berhasil disimpan.', true);
+        if (bankNameInput) bankNameInput.value = '';
+        if (bankAccNumInput) bankAccNumInput.value = '';
+        renderBankList();
+        showStatusMessage(bankMsgEl, 'Rekening bank baru berhasil ditambahkan.', true);
       } else {
         showStatusMessage(bankMsgEl, 'Gagal menyimpan ke browser.', false);
       }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pembayaran Demo | Mina Cikal</title>
+    <title>Pembayaran | Mina Cikal</title>
     <link rel="stylesheet" href="../css/fonts.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/styles.css" />
@@ -56,18 +56,19 @@
               </section>
 
               <section class="card card--padded stack">
-                <h3 class="pay-section-title">Rekening Bank Tujuan (Transfer Manual)</h3>
+                <h3 class="pay-section-title">1. Pilih Bank Tujuan Transfer</h3>
+                <div id="pay-bank-options" class="pay-bank-options"></div>
                 <div class="pay-bank-box">
                   <div class="pay-bank-head">
-                    <strong id="pay-bank-name" class="pay-bank-name">Bank Central Asia (BCA)</strong>
-                    <span class="badge badge--neutral">Dicek Otomatis (Demo)</span>
+                    <strong id="pay-bank-name" class="pay-bank-name">BCA</strong>
+                    <span class="badge badge--neutral">Transfer Manual</span>
                   </div>
                   <div class="flex-between">
                     <div>
                       <span class="muted small pay-label-block">Nomor Rekening:</span>
                       <strong id="pay-bank-acc" class="pay-bank-acc">1234 5678 9012</strong>
                       <span class="muted small pay-label-block" id="pay-bank-holder">
-                        a.n. Mina Cikal Budidaya
+                        a.n. Suhadi
                       </span>
                     </div>
                     <button type="button" class="btn btn--outline btn--sm" id="btn-copy-acc">
@@ -76,18 +77,28 @@
                   </div>
                 </div>
 
-                <div class="pay-sim-divider">
-                  <strong class="pay-sim-title">Simulasi Pembayaran Langsung (Demo Mode):</strong>
+                <div id="pay-reject-alert" class="notice notice--warn" role="alert" hidden></div>
+
+                <div class="pay-sim-divider stack">
+                  <h3 class="pay-section-title">2. Unggah Bukti Transfer</h3>
                   <p class="muted small pay-sim-desc">
-                    Klik tombol simulasi di bawah untuk menguji verifikasi instan sistem e-commerce
-                    tanpa transfer sungguhan.
+                    Unggah foto atau tangkapan layar bukti transfer agar admin dapat memverifikasi pembayaran Anda.
                   </p>
+                  <div class="field">
+                    <label for="pay-proof-file">Foto Bukti Transfer (JPG/PNG)</label>
+                    <input id="pay-proof-file" type="file" accept="image/*" />
+                    <span class="muted small" id="pay-proof-filename">Belum ada file dipilih.</span>
+                  </div>
+                  <div id="pay-proof-preview-wrap" class="pay-proof-preview-wrap" hidden>
+                    <img id="pay-proof-preview" alt="Pratinjau bukti transfer" class="pay-proof-preview" />
+                  </div>
+                  <span id="pay-proof-err" class="notice notice--warn" role="alert" hidden></span>
                   <button
                     type="button"
                     class="btn btn--primary-full"
-                    id="btn-simulate-pay"
+                    id="btn-submit-proof"
                   >
-                    &#10003; Simulasi: Saya Sudah Transfer (Verifikasi Berhasil)
+                    Kirim Bukti Transfer
                   </button>
                 </div>
               </section>
@@ -97,12 +108,11 @@
               <section class="card card--padded stack">
                 <h3 class="pay-section-title">Petunjuk Pembayaran</h3>
                 <ol class="pay-guide-list">
-                  <li>Salin nomor rekening dan nominal transfer yang tertera.</li>
-                  <li>Buka aplikasi m-Banking atau ATM bank pilihan Anda.</li>
-                  <li>Lakukan transfer ke rekening resmi Mina Cikal.</li>
+                  <li>Pilih bank tujuan transfer yang tersedia.</li>
+                  <li>Salin nomor rekening dan transfer sesuai nominal total pesanan.</li>
+                  <li>Unggah foto bukti transfer dan klik Kirim Bukti Transfer.</li>
                   <li>
-                    Setelah transfer berhasil, simpan bukti transaksi dan tekan tombol simulasi
-                    untuk memajukan pesanan.
+                    Admin akan memverifikasi bukti transfer Anda sebelum menyiapkan pesanan bibit.
                   </li>
                 </ol>
               </section>
