@@ -27,7 +27,7 @@
   const ADMIN_CREDENTIALS = {
     email: 'admin@minacikal.demo',
     password: 'admin123',
-    name: 'Admin Mina Cikal'
+    name: 'Suhadi'
   };
 
   function getAppState() {

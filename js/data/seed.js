@@ -50,6 +50,7 @@
   function createDefaultSettings() {
     return {
       name: 'Mina Cikal',
+      ownerName: 'Suhadi',
       address:
         'Desa Nanggela, Dusun Pahing, Blok, Jl. Cireja Belakang SDN 2, RT.014/RW.003, Nanggela, Kec. Cidahu, Kabupaten Kuningan, Jawa Barat 45595',
       latitude: -6.9812,
@@ -61,7 +62,7 @@
       regencyDeliveryFees: createDefaultDeliveryFees(),
       bankName: 'BCA',
       bankAccountNumber: '1234 5678 9012',
-      bankAccountHolder: 'Mina Cikal',
+      bankAccountHolder: 'Suhadi',
       banners: createDefaultBanners()
     };
   }
@@ -69,6 +70,7 @@
   function createEmptySettings() {
     return {
       name: 'Mina Cikal',
+      ownerName: 'Suhadi',
       address: '',
       latitude: null,
       longitude: null,
@@ -79,26 +81,13 @@
       regencyDeliveryFees: createDefaultDeliveryFees(),
       bankName: 'BCA',
       bankAccountNumber: '1234 5678 9012',
-      bankAccountHolder: 'Mina Cikal',
+      bankAccountHolder: 'Suhadi',
       banners: createDefaultBanners()
     };
   }
 
   function createSeed() {
-    return {
-      schemaVersion: 1,
-      settings: createDefaultSettings(),
-      shippingZones: createDefaultShippingZones(),
-      products: JSON.parse(JSON.stringify(BAK_CATALOG)),
-      catalogSyncVersion: 2,
-      settingsSyncVersion: 2,
-      customers: [],
-      cart: [],
-      orders: [],
-      reviews: [],
-      session: null,
-      geocodeCache: {}
-    };
+    return createDemoPreset();
   }
 
   const BAK_CATALOG = [
@@ -300,8 +289,8 @@
       settings: createDefaultSettings(),
       shippingZones: createDefaultShippingZones(),
       products: JSON.parse(JSON.stringify(BAK_CATALOG)),
-      catalogSyncVersion: 2,
-      settingsSyncVersion: 2,
+      catalogSyncVersion: 3,
+      settingsSyncVersion: 3,
       customers: [
         {
           id: 'c-demo-1',

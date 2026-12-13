@@ -93,8 +93,8 @@
         <div class="admin-side-user">
           <span class="admin-user-avatar">${getIcon('user')}</span>
           <div class="admin-user-info">
-            <strong class="admin-user-title">Pemilik Mina Cikal</strong>
-            <span class="admin-user-sub">Administrator</span>
+            <strong class="admin-user-title">Suhadi</strong>
+            <span class="admin-user-sub">Pemilik Mina Cikal</span>
           </div>
         </div>
         <button type="button" class="admin-logout-btn" data-logout title="Keluar dari admin">
@@ -128,7 +128,7 @@
     topHeaderEl.innerHTML = `
       <div class="admin-top-greeting">
         <span class="admin-date-text">${todayStr}</span>
-        <h2 class="admin-greeting-title">Selamat datang, Admin Mina Cikal</h2>
+        <h2 class="admin-greeting-title">Selamat datang, Suhadi</h2>
       </div>
 
       <div class="admin-top-actions">

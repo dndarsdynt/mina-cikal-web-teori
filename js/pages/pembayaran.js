@@ -83,7 +83,7 @@
     if (bankNameEl) bankNameEl.textContent = bankSettings.bankName || 'Bank Central Asia (BCA)';
     if (bankAccEl) bankAccEl.textContent = bankSettings.bankAccountNumber || '1234 5678 9012';
     if (bankHolderEl) {
-      bankHolderEl.textContent = `a.n. ${bankSettings.bankAccountHolder || 'Mina Cikal'}`;
+      bankHolderEl.textContent = `a.n. ${bankSettings.bankAccountHolder || 'Suhadi'}`;
     }
 
     function updateTimerDisplay() {

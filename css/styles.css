@@ -2293,6 +2293,14 @@ dialog::backdrop {
   color: var(--text);
 }
 
+.stepper-input--sm {
+  width: 84px;
+  padding: 4px 6px;
+  font-size: 14px;
+  border: none;
+  background: transparent;
+}
+
 .cart-subtotal-val {
   font-size: 16px;
   font-weight: 800;

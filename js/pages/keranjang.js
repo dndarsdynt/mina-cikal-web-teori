@@ -76,21 +76,30 @@
                 <span class="ctrl-label">Jumlah:</span>
                 <div class="stepper-pill">
                   <button type="button" class="stepper-btn" data-adj="-100" data-id="${productId}" aria-label="Kurangi 100 ekor">-</button>
-                  <span class="stepper-val">${format.num(cartItem.quantity)}</span>
+                  <input
+                    type="number"
+                    inputmode="numeric"
+                    min="500"
+                    step="100"
+                    class="stepper-input stepper-input--sm"
+                    data-qty-input="${productId}"
+                    value="${cartItem.quantity}"
+                    aria-label="Jumlah pembelian ${title}"
+                  />
                   <button type="button" class="stepper-btn" data-adj="100" data-id="${productId}" aria-label="Tambah 100 ekor">+</button>
                 </div>
               </div>
 
               <div class="cart-subtotal-block">
                 <span class="ctrl-label">Subtotal</span>
-                <strong class="cart-subtotal-val">${format.rupiah(product.pricePerFish * cartItem.quantity)}</strong>
+                <strong class="cart-subtotal-val" data-item-subtotal="${productId}">${format.rupiah(product.pricePerFish * cartItem.quantity)}</strong>
               </div>
             </div>
-            ${errorMessage ? `<p class="error-msg-pill notice notice--warn" role="alert">${escapeHtml(errorMessage)}</p>` : ''}
+            <p class="error-msg-pill notice notice--warn" role="alert" data-item-err="${productId}" ${errorMessage ? '' : 'hidden'}>${errorMessage ? escapeHtml(errorMessage) : ''}</p>
           </div>
         </div>
         <div class="cart-item-notice">
-          <span>Minimal pemesanan: <strong>500 ekor</strong> per variasi bak lele.</span>
+          <span>Minimal pemesanan: <strong>500 ekor</strong> per variasi bak lele (kelipatan <strong>100 ekor</strong>, dapat diketik langsung).</span>
         </div>
       </article>`;
   }
@@ -151,6 +160,7 @@
         const validation = MinaCikal.cart.validate(product, nextQuantity);
         if (!validation.ok) {
           itemErrors[productId] = validation.reason;
+          alert(validation.reason);
           render();
           return;
         }
@@ -159,6 +169,60 @@
         MinaCikal.cart.updateQuantity(appState, productId, nextQuantity);
         MinaCikal.repo.saveState(appState);
         syncBadgesAndRender();
+      }
+    });
+
+    itemsContainerEl.addEventListener('input', event => {
+      const qtyEl = event.target.closest('[data-qty-input]');
+      if (!qtyEl) return;
+
+      const productId = qtyEl.dataset.qtyInput;
+      const product = findProduct(productId);
+      if (!product) return;
+
+      const errEl = itemsContainerEl.querySelector(`[data-item-err="${productId}"]`);
+      const subEl = itemsContainerEl.querySelector(`[data-item-subtotal="${productId}"]`);
+      const raw = String(qtyEl.value || '').trim();
+      const qtyVal = raw === '' ? NaN : Number(raw);
+      const validation = raw === ''
+        ? { ok: false, reason: 'Masukkan jumlah pesanan (minimal 500 ekor, kelipatan 100).' }
+        : MinaCikal.cart.validate(product, qtyVal);
+
+      if (!validation.ok) {
+        itemErrors[productId] = validation.reason;
+        if (errEl) {
+          errEl.textContent = validation.reason;
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      delete itemErrors[productId];
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+      MinaCikal.cart.updateQuantity(appState, productId, qtyVal);
+      MinaCikal.repo.saveState(appState);
+      if (subEl) subEl.textContent = format.rupiah(product.pricePerFish * qtyVal);
+
+      const cartSummary = MinaCikal.cart.summary(appState);
+      if (linesFishTextEl) {
+        linesFishTextEl.textContent = `${cartSummary.lines} variasi · ${format.num(cartSummary.fish)} ekor`;
+      }
+      if (subtotalTextEl) subtotalTextEl.textContent = format.rupiah(cartSummary.subtotal);
+      if (totalValTextEl) totalValTextEl.textContent = format.rupiah(cartSummary.subtotal);
+      if (MinaCikal.layout && typeof MinaCikal.layout.updateHeaderBadges === 'function') {
+        MinaCikal.layout.updateHeaderBadges();
+      }
+    });
+
+    itemsContainerEl.addEventListener('change', event => {
+      const qtyEl = event.target.closest('[data-qty-input]');
+      if (!qtyEl) return;
+      const productId = qtyEl.dataset.qtyInput;
+      if (itemErrors[productId]) {
+        alert(itemErrors[productId]);
       }
     });
   }

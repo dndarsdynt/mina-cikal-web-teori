@@ -318,7 +318,7 @@
       bankAccNumInput.value = settings.bankAccountNumber || '1234 5678 9012';
     }
     if (bankAccHolderInput) {
-      bankAccHolderInput.value = settings.bankAccountHolder || 'Mina Cikal';
+      bankAccHolderInput.value = settings.bankAccountHolder || 'Suhadi';
     }
 
     bankForm.addEventListener('submit', event => {

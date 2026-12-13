@@ -141,14 +141,42 @@
   }
 
   function hideQtyError() {
-    if (qtyErrorEl) qtyErrorEl.hidden = true;
+    if (qtyErrorEl) {
+      qtyErrorEl.textContent = '';
+      qtyErrorEl.hidden = true;
+    }
+  }
+
+  function showQtyError(msg) {
+    if (qtyErrorEl) {
+      qtyErrorEl.textContent = msg;
+      qtyErrorEl.hidden = false;
+    }
+  }
+
+  function validateLiveQty() {
+    if (!qtyInput) return { ok: false, reason: 'Input jumlah tidak ditemukan.' };
+    const raw = String(qtyInput.value || '').trim();
+    if (!raw) {
+      return {
+        ok: false,
+        reason: `Masukkan jumlah pesanan dalam angka bulat (minimal ${format.num(minQty)} ekor, kelipatan 100).`
+      };
+    }
+    const qtyVal = Number(raw);
+    return MinaCikal.cart.validate(product, qtyVal);
   }
 
   if (qtyInput) {
     qtyInput.min = minQty;
     qtyInput.value = minQty;
     qtyInput.addEventListener('input', () => {
-      hideQtyError();
+      const check = validateLiveQty();
+      if (!check.ok) {
+        showQtyError(check.reason);
+      } else {
+        hideQtyError();
+      }
       updateSubtotal();
     });
   }
@@ -157,7 +185,11 @@
     qtyMinusBtn.addEventListener('click', () => {
       if (!qtyInput) return;
       const currentVal = Number(qtyInput.value) || minQty;
-      qtyInput.value = Math.max(minQty, currentVal - 100);
+      const nextVal =
+        Number.isInteger(currentVal) && currentVal % 100 === 0
+          ? currentVal - 100
+          : Math.floor(currentVal / 100) * 100;
+      qtyInput.value = Math.max(minQty, nextVal);
       hideQtyError();
       updateSubtotal();
     });
@@ -167,7 +199,12 @@
     qtyPlusBtn.addEventListener('click', () => {
       if (!qtyInput) return;
       const currentVal = Number(qtyInput.value) || minQty;
-      qtyInput.value = Math.min(product.stockCount, currentVal + 100);
+      const nextVal =
+        Number.isInteger(currentVal) && currentVal % 100 === 0
+          ? currentVal + 100
+          : Math.ceil(currentVal / 100) * 100;
+      const maxAligned = Math.floor(product.stockCount / 100) * 100;
+      qtyInput.value = Math.min(maxAligned >= minQty ? maxAligned : product.stockCount, nextVal);
       hideQtyError();
       updateSubtotal();
     });
@@ -180,14 +217,13 @@
     } else {
       addToCartBtn.addEventListener('click', () => {
         if (!qtyInput) return;
+        const validation = validateLiveQty();
         const qtyVal = Number(qtyInput.value);
-        const validation = MinaCikal.cart.validate(product, qtyVal);
 
         if (!validation.ok) {
-          if (qtyErrorEl) {
-            qtyErrorEl.textContent = validation.reason;
-            qtyErrorEl.hidden = false;
-          }
+          showQtyError(validation.reason);
+          alert(validation.reason);
+          qtyInput.focus();
           return;
         }
 

@@ -27,6 +27,9 @@
     if (quantity < MIN_QTY) {
       return failResult(`Minimal pembelian ${formatCount(MIN_QTY)} ekor per item.`);
     }
+    if (quantity % 100 !== 0) {
+      return failResult('Jumlah pesanan harus kelipatan 100 ekor (contoh: 500, 600, 700).');
+    }
     if (quantity > product.stockCount) {
       return failResult(`Jumlah melebihi stok. Stok tersedia ${formatCount(product.stockCount)} ekor.`);
     }

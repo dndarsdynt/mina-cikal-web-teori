@@ -4,8 +4,8 @@
   const MinaCikal = (globalWindow.MinaCikal = globalWindow.MinaCikal || {});
   const STORAGE_KEY = 'mina_cikal_demo_v1';
   const CURRENT_SCHEMA_VERSION = 1;
-  const CURRENT_CATALOG_SYNC_VERSION = 2;
-  const CURRENT_SETTINGS_SYNC_VERSION = 2;
+  const CURRENT_CATALOG_SYNC_VERSION = 3;
+  const CURRENT_SETTINGS_SYNC_VERSION = 3;
   let memoryCache = null;
 
   function syncDefaultCatalog(state) {
@@ -52,6 +52,12 @@
         (state.settings && state.settings.banners) || defaultSettings.banners
     });
     state.shippingZones = defaultZones;
+    if ((!state.orders || !state.orders.length) && MinaCikal.createDemoPreset) {
+      const preset = MinaCikal.createDemoPreset();
+      state.customers = preset.customers;
+      state.orders = preset.orders;
+      state.reviews = preset.reviews;
+    }
     state.settingsSyncVersion = CURRENT_SETTINGS_SYNC_VERSION;
     return true;
   }
