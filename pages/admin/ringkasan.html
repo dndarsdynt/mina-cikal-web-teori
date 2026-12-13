@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Admin | Mina Cikal</title>
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-page-container">
+      <aside id="admin-side" class="admin-side"></aside>
+
+      <div class="admin-main-wrapper">
+        <header id="admin-top-header" class="admin-top-header-bar"></header>
+
+        <main class="admin-content-shell">
+          <div class="admin-banner-card">
+            <div class="admin-banner-text">
+              <h1 class="admin-page-title">Pantau kegiatan operasional Mina Cikal.</h1>
+              <p class="muted admin-page-subtitle">
+                Statistik transaksi, status pesanan, stok kolam, dan aktivitas terkini.
+              </p>
+            </div>
+            <div class="admin-banner-actions">
+              <span class="admin-period-pill">7 hari terakhir</span>
+              <a href="laporan.html" class="btn btn--outline btn--sm" id="btn-download-report">
+                Lihat Laporan Lengkap
+              </a>
+            </div>
+          </div>
+
+          <div id="warn" class="stack"></div>
+
+          <div id="kpi-cards" class="admin-kpi-grid"></div>
+
+          <div class="admin-middle-grid">
+            <section class="admin-section-card admin-chart-card">
+              <div class="admin-card-header-split">
+                <div>
+                  <h2 class="admin-card-title">Aktivitas pesanan</h2>
+                  <p class="muted small">Jumlah pesanan masuk selama 7 hari terakhir</p>
+                </div>
+                <span class="badge badge--pill-brand" id="activity-chart-badge">0 pesanan</span>
+              </div>
+
+              <div class="admin-bar-chart-wrap" id="activity-chart"></div>
+            </section>
+
+            <section class="admin-section-card admin-alerts-card">
+              <div class="admin-card-header-split">
+                <div>
+                  <h2 class="admin-card-title">Perlu tindakan</h2>
+                  <p class="muted small">Prioritas hari ini</p>
+                </div>
+                <span class="admin-card-icon" data-i="alert"></span>
+              </div>
+
+              <div class="admin-action-items-list" id="action-items-list"></div>
+            </section>
+          </div>
+
+          <section class="admin-section-card admin-orders-card">
+            <div class="admin-card-header-split">
+              <div>
+                <h2 class="admin-card-title">Pesanan terbaru</h2>
+                <p class="muted small">Periksa pembayaran dan status penerimaan</p>
+              </div>
+              <div class="admin-orders-controls">
+                <a class="btn-link" href="pesanan.html">Lihat semua pesanan &rarr;</a>
+              </div>
+            </div>
+
+            <div id="recent-table-wrap" class="admin-table-wrap"></div>
+          </section>
+
+          <div class="admin-bottom-grid">
+            <section class="admin-section-card">
+              <div class="admin-card-header-split">
+                <div>
+                  <h2 class="admin-card-title">Pantauan stok</h2>
+                  <p class="muted small">Variasi yang perlu diperiksa</p>
+                </div>
+                <a class="btn-link" href="produk-stok.html">Kelola stok</a>
+              </div>
+
+              <div class="stock-monitor-list" id="stock-monitor-list"></div>
+            </section>
+
+            <section class="admin-section-card">
+              <div class="admin-card-header-split">
+                <div>
+                  <h2 class="admin-card-title">Jadwal pengiriman &amp; pengambilan</h2>
+                  <p class="muted small">Antar dan ambil di lokasi</p>
+                </div>
+                <a class="btn-link" href="jadwal-pengiriman.html">Lihat jadwal</a>
+              </div>
+
+              <div class="schedule-today-list" id="schedule-today-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/data/seed.js?v=2"></script>
+    <script src="../../js/data/repository.js?v=2"></script>
+    <script src="../../js/domain/orders.js"></script>
+    <script src="../../js/utils/format.js"></script>
+    <script src="../../js/domain/auth.js"></script>
+    <script src="../../js/components/icons.js"></script>
+    <script src="../../js/domain/reports.js"></script>
+    <script src="../../js/components/admin-layout.js"></script>
+    <script src="../../js/pages/admin-ringkasan.js"></script>
+  </body>
+</html>

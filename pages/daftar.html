@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar Akun | Mina Cikal</title>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body data-root="../">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="section">
+      <div class="container">
+        <div class="auth-card card stack">
+          <div class="auth-header">
+            <h1>Daftar Akun Baru</h1>
+            <p class="muted auth-lead">
+              Buat akun pelanggan untuk menyimpan riwayat pesanan dan mempercepat checkout.
+            </p>
+          </div>
+
+          <form id="register" class="stack" novalidate>
+            <div class="field">
+              <label for="name">Nama lengkap</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Contoh: Budi Santoso"
+              />
+              <span class="error" data-err="name" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="nama@email.com"
+              />
+              <span class="error" data-err="email" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Nomor telepon / WhatsApp</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="08xxxxxxxxxx"
+              />
+              <span class="error" data-err="phone" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Minimal 6 karakter"
+              />
+              <span class="error" data-err="password" role="alert"></span>
+            </div>
+
+            <span class="error" data-err="form" role="alert"></span>
+
+            <button class="btn btn--primary btn--full" type="submit">Daftar Sekarang</button>
+          </form>
+
+          <p class="auth-switch">
+            Sudah punya akun?
+            <a id="switch" href="masuk.html" class="auth-switch-link">Masuk di sini</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="../js/data/seed.js?v=2"></script>
+    <script src="../js/data/repository.js?v=2"></script>
+    <script src="../js/domain/orders.js"></script>
+    <script src="../js/domain/auth.js"></script>
+    <script src="../js/components/icons.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/akun.js"></script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout | Mina Cikal</title>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body data-root="../">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="page-shell">
+      <div class="container stack">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="keranjang.html">Keranjang</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Checkout</span>
+        </nav>
+
+        <div id="flow" data-step="2"></div>
+
+        <div class="page-header-plain">
+          <h1 class="page-title">Atur penerimaan pesanan.</h1>
+          <p class="muted page-subtitle">
+            Pilih cara menerima bibit dan tentukan jadwal yang diinginkan.
+          </p>
+        </div>
+
+        <div id="empty" class="empty-state-card" hidden></div>
+        <div id="done" class="card stack" hidden></div>
+
+        <div id="co" class="checkout-split-layout">
+          <div class="checkout-forms-col">
+            <section class="checkout-section-card">
+              <span class="section-kicker">01 · Cara menerima</span>
+              <h2 class="checkout-section-title">Antar atau ambil di lokasi?</h2>
+
+              <div class="method-selector-grid">
+                <label class="method-card" id="opt-delivery">
+                  <input type="radio" name="method" value="delivery" checked />
+                  <div class="method-card-content">
+                    <div class="method-card-top">
+                      <span class="method-icon" data-i="truck"></span>
+                      <span class="method-radio-indicator"></span>
+                    </div>
+                    <strong class="method-name">Diantar</strong>
+                    <p class="muted small method-desc" id="why-delivery">
+                      Ongkir dihitung dari simulasi jarak.
+                    </p>
+                  </div>
+                </label>
+
+                <label class="method-card" id="opt-pickup">
+                  <input type="radio" name="method" value="pickup" />
+                  <div class="method-card-content">
+                    <div class="method-card-top">
+                      <span class="method-icon" data-i="store"></span>
+                      <span class="method-radio-indicator"></span>
+                    </div>
+                    <strong class="method-name">Ambil di lokasi</strong>
+                    <p class="muted small method-desc">
+                      Titik pengambilan dikirim setelah konfirmasi.
+                    </p>
+                  </div>
+                </label>
+              </div>
+              <span class="error" data-err="method" role="alert"></span>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="name">Nama penerima</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Budi Santoso"
+                    autocomplete="name"
+                  />
+                  <span class="error" data-err="name" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="phone">Nomor telepon</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="08xx xxxx 1122"
+                    autocomplete="tel"
+                  />
+                  <span class="error" data-err="phone" role="alert"></span>
+                </div>
+              </div>
+
+              <div id="addr" class="delivery-address-block">
+                <div
+                  id="address-empty-warning"
+                  class="notice notice--warn notice--accent-warn stack"
+                  hidden
+                >
+                  <strong class="notice-title">Alamat Pengiriman Belum Dilengkapi</strong>
+                  <p class="notice-desc">
+                    Akun Anda belum memiliki alamat pengiriman tersimpan. Lengkapi formulir alamat
+                    pengantaran di bawah ini agar pesanan dapat diproses ke lokasi Anda.
+                  </p>
+                  <a href="akun.html" class="btn btn--outline btn--sm">
+                    Kelola Buku Alamat di Profil &rarr;
+                  </a>
+                </div>
+
+                <div class="field" id="saved-address-wrap" hidden>
+                  <label for="saved-address-select">Pilih dari Alamat Tersimpan</label>
+                  <select id="saved-address-select" class="address-select"></select>
+                </div>
+
+                <div class="field">
+                  <label for="street">Alamat lengkap</label>
+                  <input
+                    id="street"
+                    name="street"
+                    type="text"
+                    placeholder="Contoh alamat penerima, Kabupaten Kuningan"
+                    autocomplete="street-address"
+                  />
+                  <span class="error" data-err="street" role="alert"></span>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="village">Desa/Kelurahan</label>
+                    <input id="village" name="village" type="text" placeholder="Cigugur" />
+                    <span class="error" data-err="village" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label for="district">Kecamatan</label>
+                    <input id="district" name="district" type="text" placeholder="Cigugur" />
+                    <span class="error" data-err="district" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label for="regency">Kabupaten / Kota</label>
+                    <div class="select-wrap">
+                      <select id="regency" name="regency" class="custom-select">
+                        <option value="Kabupaten Kuningan">Kabupaten Kuningan</option>
+                        <option value="Kabupaten Cirebon">Kabupaten Cirebon</option>
+                      </select>
+                      <span class="select-chevron" data-i="chevron"></span>
+                    </div>
+                    <span class="error" data-err="regency" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="delivery-regency-info" id="regency-fee-info">
+                  <span data-i="truck"></span>
+                  <span id="regency-fee-text">
+                    Ongkir wilayah Kabupaten Kuningan: <strong>Rp50.000</strong>
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <section class="checkout-section-card">
+              <span class="section-kicker">02 · Jadwal</span>
+              <h2 class="checkout-section-title">Kapan bibit diterima?</h2>
+              <div class="schedule-notice-bar">
+                <span class="schedule-notice-icon" data-i="clock"></span>
+                <span>Jadwal pilihan menunggu konfirmasi dari pengelola Mina Cikal.</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="date">Tanggal pilihan</label>
+                  <input id="date" name="date" type="date" />
+                  <span class="error" data-err="date" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="time">Waktu pilihan</label>
+                  <select id="time" class="custom-select">
+                    <option value="">Pilih jam penerimaan</option>
+                  </select>
+                  <span class="error" data-err="time" role="alert"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="checkout-summary-col">
+            <div class="checkout-summary-card">
+              <span class="summary-kicker">Ringkasan pesanan</span>
+              <div id="lines" class="checkout-items-list"></div>
+
+              <p class="muted small simulation-hint">
+                Tombol hanya membuka halaman desain pembayaran demo.
+              </p>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="sub" class="font-medium">Rp0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Ongkir</span>
+                  <span id="fee" class="font-medium">Rp0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-row--total">
+                  <span>Total</span>
+                  <strong id="total" class="summary-total-val">Rp0</strong>
+                </div>
+              </div>
+
+              <button class="btn btn--primary-full" id="submit" type="button">
+                <span>Buat Pesanan</span>
+                <span class="btn-arrow" data-i="arrow"></span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="../js/data/seed.js?v=2"></script>
+    <script src="../js/data/repository.js?v=2"></script>
+    <script src="../js/domain/orders.js"></script>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/domain/cart.js"></script>
+    <script src="../js/domain/auth.js"></script>
+    <script src="../js/components/icons.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/checkout.js"></script>
+  </body>
+</html>

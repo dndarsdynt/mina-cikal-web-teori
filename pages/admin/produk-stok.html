@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Produk &amp; Stok | Admin Mina Cikal</title>
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-page-container">
+      <aside id="admin-side" class="admin-side"></aside>
+      <div class="admin-main-wrapper">
+        <header id="admin-top-header" class="admin-top-header-bar"></header>
+        <main class="admin-content-shell">
+          <div class="admin-banner-card">
+            <div class="admin-banner-text">
+              <h1 class="admin-page-title">Produk &amp; Stok Bibit</h1>
+              <p class="muted admin-page-subtitle">
+                Atur variasi bibit lele per bak (1–10), update ketersediaan stok, harga per ekor,
+                dan sertifikat mutu.
+              </p>
+            </div>
+            <div class="admin-banner-actions">
+              <button type="button" class="btn btn--primary" id="add">
+                + Tambah Variasi Bibit
+              </button>
+              <button
+                type="button"
+                class="btn btn--danger-outline"
+                id="btn-clear-catalog"
+                title="Hapus seluruh produk bawaan untuk mulai membuat katalog secara manual"
+              >
+                Kosongkan Semua Produk
+              </button>
+            </div>
+          </div>
+
+          <p id="msg" role="status" class="status-msg"></p>
+
+          <div class="card toolbar-card">
+            <div class="chips" id="product-tabs">
+              <button type="button" class="chip active" data-type="all">Semua Produk</button>
+              <button type="button" class="chip" data-type="mutiara">Lele Mutiara</button>
+              <button type="button" class="chip" data-type="masamo">Lele Masamo</button>
+              <button type="button" class="chip" data-type="low">Stok Menipis</button>
+            </div>
+            <div>
+              <input
+                type="text"
+                id="product-search"
+                class="toolbar-search-input"
+                placeholder="Cari bak / jenis / ukuran..."
+                aria-label="Cari produk"
+              />
+            </div>
+          </div>
+
+          <div class="card table-wrap table-wrap--flush">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Jenis &amp; Bak</th>
+                  <th>Ukuran Bibit</th>
+                  <th>Harga / Ekor</th>
+                  <th>Stok Tersedia</th>
+                  <th>Status Katalog</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+
+          <dialog id="dlg">
+            <form id="form" class="stack dialog-body" novalidate>
+              <h2 id="dlg-title" class="dialog-title"></h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="type">Jenis Bibit</label>
+                  <select id="type" name="type" class="custom-select">
+                    <option value="mutiara">Lele Mutiara</option>
+                    <option value="masamo">Lele Masamo</option>
+                  </select>
+                  <span class="error" data-err="type" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="bakNumber">Nomor Bak (1–10)</label>
+                  <input
+                    id="bakNumber"
+                    name="bakNumber"
+                    type="number"
+                    min="1"
+                    max="10"
+                    placeholder="1"
+                  />
+                  <span class="error" data-err="bakNumber" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="sizeMinCm">Ukuran Minimum (cm)</label>
+                  <input
+                    id="sizeMinCm"
+                    name="sizeMinCm"
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    placeholder="Contoh: 3"
+                  />
+                  <span class="error" data-err="sizeMinCm" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="sizeMaxCm">Ukuran Maksimum (cm)</label>
+                  <input
+                    id="sizeMaxCm"
+                    name="sizeMaxCm"
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    placeholder="Contoh: 5"
+                  />
+                  <span class="error" data-err="sizeMaxCm" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="pricePerFish">Harga per Ekor (Rp)</label>
+                  <input
+                    id="pricePerFish"
+                    name="pricePerFish"
+                    type="number"
+                    min="1"
+                    placeholder="Contoh: 250"
+                  />
+                  <span class="error" data-err="pricePerFish" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="stockCount">Jumlah Stok (Ekor)</label>
+                  <input
+                    id="stockCount"
+                    name="stockCount"
+                    type="number"
+                    min="0"
+                    placeholder="Contoh: 5000"
+                  />
+                  <span class="error" data-err="stockCount" role="alert"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="description">Deskripsi Singkat</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  rows="2"
+                  placeholder="Deskripsi kondisi bibit..."
+                ></textarea>
+                <span class="error" data-err="description" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="advantages">Keunggulan Bibit (Satu baris per poin)</label>
+                <textarea
+                  id="advantages"
+                  name="advantages"
+                  rows="2"
+                  placeholder="Tahan penyakit&#10;Pertumbuhan cepat"
+                ></textarea>
+                <span class="error" data-err="advantages" role="alert"></span>
+              </div>
+              <div class="field field--full">
+                <label>Foto Bibit Lele</label>
+                <div class="photo-upload-row">
+                  <div class="photo-preview-box">
+                    <img
+                      id="dlg-photo-preview"
+                      src=""
+                      alt="Pratinjau Foto"
+                      class="photo-preview-img"
+                      hidden
+                    />
+                    <span id="dlg-photo-empty" class="muted small photo-preview-empty">
+                      Belum ada foto
+                    </span>
+                  </div>
+                  <div class="photo-fields-col">
+                    <div>
+                      <label for="photoUrl" class="small muted photo-fields-label">
+                        URL Foto (Internet / Link Gambar):
+                      </label>
+                      <input
+                        id="photoUrl"
+                        name="photoUrl"
+                        type="url"
+                        placeholder="https://images.unsplash.com/... atau link foto"
+                      />
+                    </div>
+                    <div>
+                      <label for="photo" class="small muted photo-fields-label">
+                        Atau Unggah Berkas Foto Baru:
+                      </label>
+                      <input
+                        id="photo"
+                        name="photo"
+                        type="file"
+                        accept="image/*"
+                        class="photo-file-input"
+                      />
+                    </div>
+                    <span class="error" data-err="photo" role="alert"></span>
+                  </div>
+                </div>
+              </div>
+              <div id="cert" class="stack" hidden>
+                <div class="field">
+                  <label for="certificateNumber">Nomor Sertifikat Mutu (Masamo)</label>
+                  <input
+                    id="certificateNumber"
+                    name="certificateNumber"
+                    placeholder="Contoh: CERT-2025-01"
+                  />
+                  <span class="error" data-err="certificateNumber" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="certificatePhoto">Foto / Dokumen Sertifikat</label>
+                  <input
+                    id="certificatePhoto"
+                    name="certificatePhoto"
+                    type="file"
+                    accept="image/*"
+                  />
+                  <span class="error" data-err="certificatePhoto" role="alert"></span>
+                </div>
+              </div>
+              <label class="field-checkbox">
+                <input type="checkbox" name="active" checked />
+                <span>Tampilkan bibit ini di katalog publik</span>
+              </label>
+              <div class="row-actions">
+                <button class="btn btn--primary" type="submit">Simpan Produk</button>
+                <button class="btn btn--secondary" type="button" id="cancel">Batal</button>
+              </div>
+            </form>
+          </dialog>
+
+          <dialog id="dlg-quick-stock">
+            <div class="stack dialog-body dialog-body--sm">
+              <h2 class="dialog-title">Sesuaikan Stok Kolam</h2>
+              <p class="muted small" id="quick-stock-title">
+                Ubah jumlah stok bibit secara cepat.
+              </p>
+              <div class="field">
+                <label for="quick-stock-val">Jumlah Stok Baru (Ekor)</label>
+                <input id="quick-stock-val" type="number" min="0" step="100" />
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn--outline btn--sm" data-quick-add="500">
+                  +500
+                </button>
+                <button type="button" class="btn btn--outline btn--sm" data-quick-add="1000">
+                  +1.000
+                </button>
+                <button type="button" class="btn btn--outline btn--sm" data-quick-add="2000">
+                  +2.000
+                </button>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn--primary" id="btn-save-quick-stock">
+                  Perbarui Stok
+                </button>
+                <button type="button" class="btn btn--secondary" id="btn-cancel-quick-stock">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </dialog>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/data/seed.js?v=2"></script>
+    <script src="../../js/data/repository.js?v=2"></script>
+    <script src="../../js/domain/orders.js"></script>
+    <script src="../../js/utils/format.js"></script>
+    <script src="../../js/utils/image.js"></script>
+    <script src="../../js/domain/product.js"></script>
+    <script src="../../js/domain/auth.js"></script>
+    <script src="../../js/components/icons.js"></script>
+    <script src="../../js/components/admin-layout.js"></script>
+    <script src="../../js/pages/produk-stok.js"></script>
+  </body>
+</html>

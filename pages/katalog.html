@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Katalog Bibit | Mina Cikal</title>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css?v=20261205b" />
+  </head>
+
+  <body data-root="../">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="page-shell">
+      <div class="container stack">
+        <div class="page-header-plain">
+          <h1 class="page-title">Pilih bibit sesuai kebutuhan kolam.</h1>
+          <p class="muted page-subtitle">
+            Bandingkan jenis, bak, ukuran, harga, dan ketersediaan dalam tampilan yang ringkas.
+          </p>
+        </div>
+
+        <div class="order-filter-tabs catalog-tabs" role="tablist">
+          <button type="button" class="tab-pill active" id="tab-all-btn" data-catalog-tab="all">
+            Semua Produk
+          </button>
+          <button type="button" class="tab-pill" id="tab-fav-btn" data-catalog-tab="favorit">
+            <span data-i="heart"></span>
+            <span>Favorit</span>
+            <span id="fav-badge-count" class="fav-count-badge">(0)</span>
+          </button>
+        </div>
+
+        <search>
+          <div class="catalog-filter-bar">
+            <div class="filter-field filter-search">
+              <label class="filter-label" for="catalog-search">Cari bibit</label>
+              <div class="search-input-wrap">
+                <span class="search-icon" data-i="search"></span>
+                <input
+                  type="text"
+                  id="catalog-search"
+                  class="search-input"
+                  placeholder="Cari jenis atau ukuran"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+
+            <div class="filter-field filter-select">
+              <label class="filter-label" for="jenis">Jenis</label>
+              <div class="select-wrap">
+                <select id="jenis" class="custom-select">
+                  <option value="all">Semua jenis</option>
+                  <option value="mutiara">Lele Mutiara</option>
+                  <option value="masamo">Lele Masamo</option>
+                </select>
+                <span class="select-chevron" data-i="chevron"></span>
+              </div>
+            </div>
+
+            <div class="filter-field filter-select">
+              <label class="filter-label" for="bak">Ukuran</label>
+              <div class="select-wrap">
+                <select id="bak" class="custom-select">
+                  <option value="all">Semua bak</option>
+                </select>
+                <span class="select-chevron" data-i="chevron"></span>
+              </div>
+            </div>
+          </div>
+        </search>
+
+        <div id="grid" class="catalog-grid"></div>
+
+        <div id="panduan" class="bottom-cta-banner">
+          <div class="bottom-cta-text">
+            <span class="section-kicker">Masih bingung memilih?</span>
+            <h2 class="bottom-cta-title">Cocokkan ukuran bibit dengan kesiapan kolammu.</h2>
+          </div>
+          <div class="row-actions">
+            <a class="btn btn--secondary" href="../index.html#cara-pesan">
+              <span>Lihat panduan</span>
+              <span class="btn-arrow" data-i="arrow"></span>
+            </a>
+            <a class="btn btn--primary" data-wa href="#">
+              <span>Konsultasi via WhatsApp</span>
+              <span class="btn-arrow" data-i="chat"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="../js/data/seed.js?v=2b"></script>
+    <script src="../js/data/repository.js?v=2b"></script>
+    <script src="../js/domain/orders.js"></script>
+    <script src="../js/utils/format.js?v=20261205b"></script>
+    <script src="../js/domain/auth.js"></script>
+    <script src="../js/components/icons.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/components/product-card.js?v=20261205b"></script>
+    <script src="../js/pages/katalog.js?v=20261205b"></script>
+  </body>
+</html>

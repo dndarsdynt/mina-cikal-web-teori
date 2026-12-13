@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keranjang Belanja | Mina Cikal</title>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body data-root="../">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="page-shell">
+      <div class="container stack">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="../index.html">Beranda</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Keranjang</span>
+        </nav>
+
+        <div class="page-header-plain">
+          <h1 class="page-title">Pesananmu Hampir Siap</h1>
+          <p class="muted page-subtitle">
+            Periksa jenis, ukuran, dan jumlah bibit lele sebelum melanjutkan ke proses pembayaran.
+          </p>
+        </div>
+
+        <div class="card empty-state-card empty-box" id="cart-empty" hidden>
+          <div class="empty-icon">
+            <span data-i="cart"></span>
+          </div>
+          <h2 class="empty-box__title">Keranjang Belanja Masih Kosong</h2>
+          <p class="muted empty-box__desc">
+            Pilih bibit Lele Mutiara atau Masamo berkualitas di katalog kami.
+          </p>
+          <a class="btn btn--primary" href="katalog.html">Jelajahi Katalog Bibit</a>
+        </div>
+
+        <div class="cart-split-layout" id="cart-layout">
+          <div class="cart-items-col">
+            <div class="cart-items-list stack" id="cart-items-container"></div>
+          </div>
+
+          <aside class="cart-summary-col">
+            <div class="cart-summary-card">
+              <span class="summary-kicker">Ringkasan Pesanan</span>
+              <h2 class="summary-title">Total Keranjang</h2>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span id="cart-lines-fish" class="muted">0 variasi · 0 ekor</span>
+                  <span class="font-medium" id="cart-subtotal-text">Rp0</span>
+                </div>
+                <div class="summary-row small">
+                  <span class="muted">Biaya Pengantaran</span>
+                  <span class="muted">Dihitung saat checkout</span>
+                </div>
+              </div>
+
+              <div class="summary-row summary-row--total">
+                <div>
+                  <span class="total-label">Perkiraan Total</span>
+                  <span class="muted small">Belum termasuk ongkir</span>
+                </div>
+                <strong class="total-val" id="cart-total-val">Rp0</strong>
+              </div>
+
+              <div class="summary-cta-wrap">
+                <a class="btn btn--primary-full" id="cart-btn-checkout" href="checkout.html">
+                  <span>Lanjutkan ke Checkout</span>
+                  <span class="btn-arrow" data-i="arrow"></span>
+                </a>
+              </div>
+
+              <div class="summary-assurance">
+                <p>
+                  Metode penerimaan (Ambil di Kolam atau Diantar Kurir) serta pemilihan jadwal dapat
+                  ditentukan pada halaman berikutnya.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="../js/data/seed.js?v=2"></script>
+    <script src="../js/data/repository.js?v=2"></script>
+    <script src="../js/domain/orders.js"></script>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/domain/cart.js"></script>
+    <script src="../js/domain/auth.js"></script>
+    <script src="../js/components/icons.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/keranjang.js"></script>
+  </body>
+</html>

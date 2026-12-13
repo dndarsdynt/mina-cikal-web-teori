@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pesanan Saya | Mina Cikal</title>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body data-root="../">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="page-shell">
+      <div class="container stack">
+        <div class="page-header-plain">
+          <h1 class="page-title" id="orders-page-title">Pesanan Saya</h1>
+          <p class="muted page-subtitle" id="orders-page-subtitle">
+            Pantau status pembayaran, jadwal terima bibit, dan progres pemenuhan kolam lele Anda.
+          </p>
+        </div>
+
+        <div id="orders-list-view" class="stack">
+          <div class="order-filter-tabs" id="order-tabs" role="tablist">
+            <button type="button" class="tab-pill active" data-tab="all">Semua (0)</button>
+            <button type="button" class="tab-pill" data-tab="unpaid">Belum Dibayar (0)</button>
+            <button type="button" class="tab-pill" data-tab="processing">Diproses (0)</button>
+            <button type="button" class="tab-pill" data-tab="done">Selesai (0)</button>
+            <button type="button" class="tab-pill" data-tab="cancelled">Dibatalkan (0)</button>
+          </div>
+
+          <div class="order-cards-list stack" id="orders-container"></div>
+
+          <div class="card empty-box" id="orders-empty" hidden>
+            <div class="empty-box__inner">
+              <span class="empty-box__icon" data-i="box"></span>
+              <h2 class="empty-box__title">Belum Ada Pesanan</h2>
+              <p class="muted empty-box__desc">
+                Anda belum memiliki pesanan aktif pada kategori ini.
+              </p>
+              <a href="katalog.html" class="btn btn--primary">Jelajahi Katalog Bibit</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="orders-detail-view" class="stack" hidden>
+          <div class="order-back-bar">
+            <a href="pesanan.html" class="btn btn--outline btn--sm">
+              &larr; Kembali ke Daftar Semua Pesanan
+            </a>
+          </div>
+          <div id="order-detail-content" class="stack"></div>
+        </div>
+
+        <dialog id="d-review">
+          <div class="stack dialog-body dialog-body--sm">
+            <h2 class="dialog-title">Beri Ulasan Bibit Lele</h2>
+            <p class="muted small">
+              Bagikan pengalaman Anda tentang kualitas bibit dan layanan Mina Cikal.
+            </p>
+            <div class="field">
+              <label for="review-rating">Rating Kepuasan</label>
+              <select id="review-rating" class="custom-select">
+                <option value="5">5 Bintang (Sangat Puas)</option>
+                <option value="4">4 Bintang (Puas)</option>
+                <option value="3">3 Bintang (Cukup)</option>
+                <option value="2">2 Bintang (Kurang)</option>
+                <option value="1">1 Bintang (Kecewa)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="review-comment">Komentar / Pengalaman (Opsional)</label>
+              <textarea
+                id="review-comment"
+                rows="3"
+                placeholder="Contoh: Bibit sehat, lincah, ukuran rata, sampai kolam aman..."
+              ></textarea>
+            </div>
+            <span id="review-err" class="error-msg-pill notice notice--warn" role="alert" hidden></span>
+            <div class="row-actions row-actions--end">
+              <button type="button" class="btn btn--secondary" id="btn-review-cancel">Batal</button>
+              <button type="button" class="btn btn--primary" id="btn-review-submit">
+                Kirim Ulasan
+              </button>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="../js/data/seed.js?v=2"></script>
+    <script src="../js/data/repository.js?v=2"></script>
+    <script src="../js/domain/orders.js"></script>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/domain/auth.js"></script>
+    <script src="../js/components/icons.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/domain/reviews.js"></script>
+    <script src="../js/pages/pesanan.js"></script>
+  </body>
+</html>

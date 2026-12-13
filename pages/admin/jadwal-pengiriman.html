@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jadwal &amp; Pengiriman | Admin Mina Cikal</title>
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-page-container">
+      <aside id="admin-side" class="admin-side"></aside>
+
+      <div class="admin-main-wrapper">
+        <header id="admin-top-header" class="admin-top-header-bar"></header>
+
+        <main class="admin-content-shell">
+          <div class="admin-banner-card">
+            <div class="admin-banner-text">
+              <h1 class="admin-page-title">Jadwal Pengiriman &amp; Pengambilan</h1>
+              <p class="muted admin-page-subtitle">
+                Pantau agenda kurir antar, koordinasi waktu terima bibit, dan kelola rute pengiriman
+                ke pembeli.
+              </p>
+            </div>
+          </div>
+
+          <div class="stack">
+            <section class="admin-kpi-grid" aria-label="Statistik Jadwal">
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Total Jadwal Aktif</span>
+                  <strong class="kpi-card-val" id="stat-total">0</strong>
+                  <span class="kpi-card-trend trend-neutral">Pesanan dalam proses</span>
+                </div>
+              </article>
+
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Jadwal Hari Ini</span>
+                  <strong class="kpi-card-val" id="stat-today">0</strong>
+                  <span class="kpi-card-trend trend-up">Prioritas pengiriman</span>
+                </div>
+              </article>
+
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Diantar Kurir</span>
+                  <strong class="kpi-card-val" id="stat-delivery">0</strong>
+                  <span class="kpi-card-trend trend-neutral">Rute Kuningan &amp; Cirebon</span>
+                </div>
+              </article>
+
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Ambil di Kolam</span>
+                  <strong class="kpi-card-val" id="stat-pickup">0</strong>
+                  <span class="kpi-card-trend trend-neutral">Pengambilan mandiri</span>
+                </div>
+              </article>
+            </section>
+
+            <section class="card toolbar-card" aria-label="Filter Jadwal">
+              <div class="chips" id="jadwal-chips" role="tablist">
+                <button type="button" class="chip active" data-f="all" aria-pressed="true">
+                  Semua Jadwal Aktif
+                </button>
+                <button type="button" class="chip" data-f="today" aria-pressed="false">
+                  Hari Ini
+                </button>
+                <button type="button" class="chip" data-f="delivery" aria-pressed="false">
+                  Pengantaran (Kurir)
+                </button>
+                <button type="button" class="chip" data-f="pickup" aria-pressed="false">
+                  Ambil di Kolam
+                </button>
+              </div>
+
+              <div>
+                <input
+                  type="text"
+                  id="jadwal-search"
+                  class="toolbar-search-input"
+                  placeholder="Cari nama / alamat / ID..."
+                  aria-label="Cari jadwal"
+                />
+              </div>
+            </section>
+
+            <section class="card table-wrap table-wrap--flush" id="jadwal-table-card">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Waktu &amp; Tanggal</th>
+                    <th>Pesanan &amp; Pembeli</th>
+                    <th>Metode Penerimaan</th>
+                    <th>Tujuan Pengantaran</th>
+                    <th>Biaya Ongkir</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="jadwal-tbody"></tbody>
+              </table>
+            </section>
+
+            <section class="card empty-box" id="jadwal-empty" hidden>
+              <div class="empty-box__inner">
+                <span class="empty-box__icon" data-i="calendar"></span>
+                <h2 class="empty-box__title">Tidak Ada Jadwal</h2>
+                <p class="muted empty-box__desc">
+                  Tidak ada agenda pengantaran atau pengambilan bibit lele aktif pada kategori ini.
+                </p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/data/seed.js?v=2"></script>
+    <script src="../../js/data/repository.js?v=2"></script>
+    <script src="../../js/domain/orders.js"></script>
+    <script src="../../js/utils/format.js"></script>
+    <script src="../../js/domain/auth.js"></script>
+    <script src="../../js/components/icons.js"></script>
+    <script src="../../js/components/admin-layout.js"></script>
+    <script src="../../js/pages/admin-jadwal.js"></script>
+  </body>
+</html>

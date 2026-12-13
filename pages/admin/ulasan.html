@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ulasan Pelanggan | Admin Mina Cikal</title>
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-page-container">
+      <aside id="admin-side" class="admin-side"></aside>
+
+      <div class="admin-main-wrapper">
+        <header id="admin-top-header" class="admin-top-header-bar"></header>
+
+        <main class="admin-content-shell">
+          <div class="admin-banner-card">
+            <div class="admin-banner-text">
+              <h1 class="admin-page-title">Ulasan &amp; Kepuasan Pelanggan</h1>
+              <p class="muted admin-page-subtitle">
+                Pantau testimoni pembeli, penilaian bintang, dan berikan respon balasan resmi dari
+                pengelola Mina Cikal.
+              </p>
+            </div>
+          </div>
+
+          <div class="stack">
+            <section class="card card--padded" aria-label="Rangkuman Penilaian">
+              <div class="review-summary-grid">
+                <div class="review-score-col">
+                  <span class="muted small review-kicker">Rata-rata Penilaian</span>
+                  <div class="review-avg-score">
+                    <span id="rating-avg-num">0,0</span>
+                    <span class="review-avg-max">/ 5</span>
+                  </div>
+                  <div id="rating-stars-visual" class="rating-text-color"></div>
+                  <span class="muted small" id="rating-total-label">
+                    Dari total 0 ulasan pembeli
+                  </span>
+                </div>
+
+                <div id="rating-bars-container" class="review-bars-col"></div>
+              </div>
+            </section>
+
+            <section
+              class="card card--compact chips"
+              id="review-tabs"
+              role="tablist"
+              aria-label="Filter Ulasan"
+            >
+              <button type="button" class="chip active" data-filter="all">Semua (0)</button>
+              <button type="button" class="chip" data-filter="5">5 Bintang (0)</button>
+              <button type="button" class="chip" data-filter="4">4 Bintang (0)</button>
+              <button type="button" class="chip" data-filter="3">3 Bintang (0)</button>
+              <button type="button" class="chip" data-filter="low">1-2 Bintang (0)</button>
+            </section>
+
+            <section id="review-cards-list" class="stack" aria-label="Daftar Ulasan"></section>
+
+            <section class="card empty-box" id="review-empty" hidden>
+              <div class="empty-box__inner">
+                <span class="empty-box__icon" data-i="star"></span>
+                <h2 class="empty-box__title">Belum Ada Ulasan</h2>
+                <p class="muted empty-box__desc">
+                  Belum ada ulasan pembeli pada filter penilaian ini.
+                </p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/data/seed.js?v=2"></script>
+    <script src="../../js/data/repository.js?v=2"></script>
+    <script src="../../js/domain/orders.js"></script>
+    <script src="../../js/utils/format.js"></script>
+    <script src="../../js/domain/auth.js"></script>
+    <script src="../../js/components/icons.js"></script>
+    <script src="../../js/domain/reviews.js"></script>
+    <script src="../../js/components/admin-layout.js"></script>
+    <script src="../../js/pages/admin-ulasan.js"></script>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail Produk | Mina Cikal</title>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body data-root="../">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="section">
+      <div class="container stack">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="../index.html">Beranda</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="katalog.html">Katalog</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumb-current-product">Memuat Produk...</span>
+        </nav>
+
+        <div id="detail-not-found" class="card empty-box" hidden>
+          <div class="empty-box__inner">
+            <span class="empty-box__icon" data-i="box"></span>
+            <h2 class="empty-box__title">Produk Tidak Ditemukan</h2>
+            <p class="muted empty-box__desc">
+              Bibit lele mungkin sudah tidak dijual, dinonaktifkan, atau ID bak tidak valid.
+            </p>
+            <a class="btn btn--primary" href="katalog.html">Kembali ke Katalog Bibit</a>
+          </div>
+        </div>
+
+        <div id="detail-content-wrap" class="detail-product-layout">
+          <div class="detail-product-media-col">
+            <div class="detail-photo-card" id="detail-photo-wrap">
+              <img
+                id="detail-main-img"
+                src="../assets/images/lele-mutiara.jpg"
+                alt="Foto Kolam Bibit Lele"
+                class="detail-photo-img"
+              />
+              <div class="detail-media-badges">
+                <span class="badge badge--ok" id="detail-stock-badge">Tersedia</span>
+              </div>
+            </div>
+
+            <div class="cert-card-box" id="detail-cert-box" hidden>
+              <div class="cert-card-head">
+                <span class="cert-icon" data-i="shield"></span>
+                <strong class="cert-card-title">Sertifikat Mutu Benih Lele</strong>
+              </div>
+              <p class="muted small cert-num-text" id="detail-cert-num"></p>
+              <img
+                id="detail-cert-img"
+                src=""
+                alt="Dokumen Sertifikat"
+                class="cert-img-preview"
+                hidden
+              />
+            </div>
+
+            <div class="card guarantee-card">
+              <strong class="guarantee-title">Jaminan Kualitas Mina Cikal:</strong>
+              <ul class="checklist">
+                <li>
+                  <span data-i="check"></span>
+                  <span>Garansi hidup &amp; sehat sampai kolam pembeli</span>
+                </li>
+                <li>
+                  <span data-i="check"></span>
+                  <span>Bibit disortir manual keseragaman ukurannya</span>
+                </li>
+                <li>
+                  <span data-i="check"></span>
+                  <span>Pengantaran armada beroksigen ke seluruh Kuningan &amp; Cirebon</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="detail-product-info-col stack">
+            <div class="detail-info-header">
+              <h1 class="detail-product-title" id="detail-title">Bibit Lele</h1>
+              <p class="detail-product-bak" id="detail-subtitle">Bak - · Ukuran -</p>
+            </div>
+
+            <div class="detail-price-box">
+              <p class="detail-price-main">
+                <strong id="detail-price">Rp0</strong>
+                <span class="muted detail-price-unit">/ ekor</span>
+              </p>
+              <p class="detail-stock-count">
+                Stok siap panen di kolam: <strong id="detail-stock-count">0 ekor</strong>
+              </p>
+            </div>
+
+            <div id="detail-desc-wrap">
+              <p class="detail-desc-text" id="detail-desc"></p>
+            </div>
+
+            <div class="detail-adv-list" id="detail-adv-box">
+              <strong class="detail-adv-title">Karakteristik &amp; Keunggulan:</strong>
+              <ul class="checklist" id="detail-adv-list"></ul>
+            </div>
+
+            <div class="detail-buybox-card">
+              <div class="field">
+                <label for="qty" class="buybox-label">Jumlah Pembelian Bibit (Ekor)</label>
+                <div class="stepper-pill stepper-pill--lg">
+                  <button
+                    type="button"
+                    class="stepper-btn btn btn--outline stepper-btn--square"
+                    id="btn-qty-minus"
+                    aria-label="Kurangi 100 ekor"
+                  >
+                    -
+                  </button>
+                  <input
+                    id="qty"
+                    type="number"
+                    inputmode="numeric"
+                    min="500"
+                    step="100"
+                    value="500"
+                    class="stepper-input"
+                  />
+                  <button
+                    type="button"
+                    class="stepper-btn btn btn--outline stepper-btn--square"
+                    id="btn-qty-plus"
+                    aria-label="Tambah 100 ekor"
+                  >
+                    +
+                  </button>
+                </div>
+                <span class="muted small buybox-min-hint">
+                  Minimal pemesanan: <strong>500 ekor</strong> per variasi bak.
+                </span>
+                <span id="qty-err" class="notice notice--warn" role="alert" hidden></span>
+              </div>
+
+              <div class="buybox-subtotal-row">
+                <span class="muted">Estimasi Subtotal:</span>
+                <strong id="sub" class="buybox-subtotal-val">Rp0</strong>
+              </div>
+
+              <button type="button" class="btn btn--primary buybox-add-btn" id="add">
+                <span data-i="cart"></span>
+                <span>Tambah ke Keranjang</span>
+              </button>
+
+              <div id="ok" class="buybox-feedback" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="../js/data/seed.js?v=2"></script>
+    <script src="../js/data/repository.js?v=2"></script>
+    <script src="../js/domain/orders.js"></script>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/domain/cart.js"></script>
+    <script src="../js/domain/auth.js"></script>
+    <script src="../js/components/icons.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/detail.js"></script>
+  </body>
+</html>

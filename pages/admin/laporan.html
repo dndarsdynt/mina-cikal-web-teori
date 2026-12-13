@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laporan Keuangan &amp; Penjualan | Admin Mina Cikal</title>
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-page-container">
+      <aside id="admin-side" class="admin-side"></aside>
+      <div class="admin-main-wrapper">
+        <header id="admin-top-header" class="admin-top-header-bar"></header>
+        <main class="admin-content-shell">
+          <div class="admin-banner-card">
+            <div class="admin-banner-text">
+              <h1 class="admin-page-title">Laporan Penjualan &amp; Pembukuan</h1>
+              <p class="muted admin-page-subtitle">
+                Rekapitulasi transaksi, pendapatan, variasi bibit terlaris, dan data pembatalan
+                pesanan.
+              </p>
+            </div>
+            <div class="admin-banner-actions">
+              <button type="button" class="btn btn--outline btn--sm" id="btn-export-csv">
+                Ekspor CSV (Excel)
+              </button>
+              <button type="button" class="btn btn--primary btn--sm" id="btn-print-report">
+                Cetak / Simpan PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="card card--compact stack" id="filter-card">
+            <div class="form-grid form-grid--align-end">
+              <div class="field">
+                <label for="preset">Pilih Rentang Periode</label>
+                <select id="preset" class="custom-select">
+                  <option value="today">Hari ini</option>
+                  <option value="7d">7 hari terakhir</option>
+                  <option value="30d">30 hari terakhir</option>
+                  <option value="month">Bulan ini</option>
+                  <option value="all" selected>Semua Waktu</option>
+                  <option value="custom">Kustom Rentang Tanggal</option>
+                </select>
+              </div>
+              <div id="cust" class="form-grid form-grid--flush" hidden>
+                <div class="field">
+                  <label for="from">Dari Tanggal</label>
+                  <input id="from" type="date" />
+                </div>
+                <div class="field">
+                  <label for="to">Sampai Tanggal</label>
+                  <input id="to" type="date" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="rep" class="stack"></div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/data/seed.js?v=2"></script>
+    <script src="../../js/data/repository.js?v=2"></script>
+    <script src="../../js/domain/orders.js"></script>
+    <script src="../../js/utils/format.js"></script>
+    <script src="../../js/domain/auth.js"></script>
+    <script src="../../js/components/icons.js"></script>
+    <script src="../../js/domain/reports.js"></script>
+    <script src="../../js/components/admin-layout.js"></script>
+    <script src="../../js/pages/admin-laporan.js"></script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pelanggan | Admin Mina Cikal</title>
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-page-container">
+      <aside id="admin-side" class="admin-side"></aside>
+
+      <div class="admin-main-wrapper">
+        <header id="admin-top-header" class="admin-top-header-bar"></header>
+
+        <main class="admin-content-shell">
+          <div class="admin-banner-card">
+            <div class="admin-banner-text">
+              <h1 class="admin-page-title">Data Pelanggan</h1>
+              <p class="muted admin-page-subtitle">
+                Daftar pembeli terdaftar, kontak WhatsApp, buku alamat, dan riwayat transaksi
+                pembibitan lele.
+              </p>
+            </div>
+          </div>
+
+          <div class="stack">
+            <section class="admin-kpi-grid" aria-label="Statistik Pelanggan">
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Total Pelanggan</span>
+                  <strong class="kpi-card-val" id="cust-stat-total">0</strong>
+                  <span class="kpi-card-trend trend-neutral">Akun terdaftar</span>
+                </div>
+              </article>
+
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Pelanggan Bertransaksi</span>
+                  <strong class="kpi-card-val" id="cust-stat-active">0</strong>
+                  <span class="kpi-card-trend trend-up">Pernah belanja bibit</span>
+                </div>
+              </article>
+
+              <article class="admin-kpi-card">
+                <div class="kpi-card-info">
+                  <span class="kpi-card-label">Total Nilai Pembelian</span>
+                  <strong class="kpi-card-val" id="cust-stat-spent">Rp0</strong>
+                  <span class="kpi-card-trend trend-up">Akumulasi seluruh transaksi</span>
+                </div>
+              </article>
+            </section>
+
+            <section class="card toolbar-card" aria-label="Pencarian Pelanggan">
+              <div>
+                <strong class="stock-item-name">Daftar Akun Pelanggan</strong>
+                <span class="muted small pay-label-block" id="cust-count-label">
+                  Menampilkan 0 pelanggan
+                </span>
+              </div>
+              <div>
+                <input
+                  type="text"
+                  id="cust-search"
+                  class="toolbar-search-input"
+                  placeholder="Cari nama / email / HP..."
+                  aria-label="Cari pelanggan"
+                />
+              </div>
+            </section>
+
+            <section class="card table-wrap table-wrap--flush" id="cust-table-card">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Nama Pelanggan</th>
+                    <th>Kontak &amp; Email</th>
+                    <th>Alamat Utama</th>
+                    <th>Pesanan</th>
+                    <th>Total Belanja</th>
+                    <th class="text-right">Riwayat Transaksi</th>
+                  </tr>
+                </thead>
+                <tbody id="cust-tbody"></tbody>
+              </table>
+            </section>
+
+            <section class="card empty-box" id="cust-empty" hidden>
+              <div class="empty-box__inner">
+                <span class="empty-box__icon" data-i="users"></span>
+                <h2 class="empty-box__title">Pelanggan Tidak Ditemukan</h2>
+                <p class="muted empty-box__desc">
+                  Tidak ada pelanggan yang cocok dengan kata kunci pencarian Anda.
+                </p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/data/seed.js?v=2"></script>
+    <script src="../../js/data/repository.js?v=2"></script>
+    <script src="../../js/domain/orders.js"></script>
+    <script src="../../js/utils/format.js"></script>
+    <script src="../../js/domain/auth.js"></script>
+    <script src="../../js/components/icons.js"></script>
+    <script src="../../js/components/admin-layout.js"></script>
+    <script src="../../js/pages/admin-pelanggan.js"></script>
+  </body>
+</html>
