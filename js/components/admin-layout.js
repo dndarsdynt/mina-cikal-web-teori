@@ -18,6 +18,7 @@
 
     const pendingOrdersCount = (state.orders || []).filter(
       order =>
+        order.paymentStatus === 'awaiting_verification' ||
         (order.orderStatus === 'awaiting_confirmation' && order.paymentStatus === 'paid') ||
         order.needsFollowUp
     ).length;
@@ -83,6 +84,14 @@
           <strong class="admin-brand-name">Mina Cikal</strong>
           <span class="admin-brand-role">Admin dashboard</span>
         </div>
+        <button
+          type="button"
+          class="admin-sidebar-close-btn"
+          id="admin-sidebar-close-btn"
+          aria-label="Tutup menu navigasi"
+        >
+          &times;
+        </button>
       </div>
 
       <nav aria-label="Menu dashboard" class="admin-side-nav">
@@ -102,12 +111,68 @@
         </button>
       </div>`;
 
+    let backdropEl = document.getElementById('admin-sidebar-backdrop');
+    if (!backdropEl && sideEl.parentNode) {
+      backdropEl = document.createElement('div');
+      backdropEl.id = 'admin-sidebar-backdrop';
+      backdropEl.className = 'admin-sidebar-backdrop';
+      backdropEl.hidden = true;
+      sideEl.parentNode.insertBefore(backdropEl, sideEl.nextSibling);
+    }
+
     sideEl.onclick = event => {
       if (event.target.closest('[data-logout]')) {
         MinaCikal.auth.logout();
         location.href = '../../index.html';
+        return;
+      }
+      if (event.target.closest('#admin-sidebar-close-btn')) {
+        setAdminDrawer(false);
+        return;
+      }
+      if (event.target.closest('.admin-nav-item') && globalWindow.innerWidth <= 960) {
+        setAdminDrawer(false);
       }
     };
+  }
+
+  function setAdminDrawer(open) {
+    const sideEl = document.getElementById('admin-side');
+    const backdropEl = document.getElementById('admin-sidebar-backdrop');
+    const menuBtn = document.getElementById('admin-mobile-menu-btn');
+    if (!sideEl) return;
+    sideEl.classList.toggle('is-open', open);
+    if (backdropEl) backdropEl.hidden = !open;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('admin-drawer-open', open);
+  }
+
+  function bindDrawerEvents() {
+    if (globalWindow.__mcAdminDrawerBound) return;
+    globalWindow.__mcAdminDrawerBound = true;
+
+    document.addEventListener('click', event => {
+      if (event.target.closest('#admin-mobile-menu-btn')) {
+        const sideEl = document.getElementById('admin-side');
+        const isOpen = sideEl ? sideEl.classList.contains('is-open') : false;
+        setAdminDrawer(!isOpen);
+        return;
+      }
+      if (event.target.closest('#admin-sidebar-backdrop')) {
+        setAdminDrawer(false);
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        const sideEl = document.getElementById('admin-side');
+        if (sideEl && sideEl.classList.contains('is-open')) {
+          setAdminDrawer(false);
+          const menuBtn = document.getElementById('admin-mobile-menu-btn');
+          if (menuBtn) menuBtn.focus();
+        }
+      }
+    });
   }
 
   function renderTopHeader() {
@@ -126,9 +191,21 @@
 
     topHeaderEl.className = 'admin-top-header-bar';
     topHeaderEl.innerHTML = `
-      <div class="admin-top-greeting">
-        <span class="admin-date-text">${todayStr}</span>
-        <h2 class="admin-greeting-title">Selamat datang, Suhadi</h2>
+      <div class="admin-top-left">
+        <button
+          type="button"
+          class="admin-mobile-menu-btn"
+          id="admin-mobile-menu-btn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="admin-side"
+        >
+          ${getIcon('list')}
+        </button>
+        <div class="admin-top-greeting">
+          <span class="admin-date-text">${todayStr}</span>
+          <h2 class="admin-greeting-title">Selamat datang, Suhadi</h2>
+        </div>
       </div>
 
       <div class="admin-top-actions">
@@ -156,6 +233,7 @@
 
     renderSidebar(activeFile, menuItems);
     renderTopHeader();
+    bindDrawerEvents();
     document.querySelectorAll('[data-i]').forEach(el => {
       el.innerHTML = getIcon(el.dataset.i);
     });

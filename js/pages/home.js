@@ -189,7 +189,7 @@
     updateBanners();
 
     globalWindow.addEventListener('storage', event => {
-      if (event.key === 'mina_cikal_demo_v1') {
+      if (event.key === 'mina_cikal_demo_v2') {
         appState = MinaCikal.repo.loadState(true);
         updateCatalog();
         updateLocationAndMap();

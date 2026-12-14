@@ -2,7 +2,7 @@
   'use strict';
 
   const MinaCikal = (globalWindow.MinaCikal = globalWindow.MinaCikal || {});
-  const STORAGE_KEY = 'mina_cikal_demo_v1';
+  const STORAGE_KEY = 'mina_cikal_demo_v2';
   const CURRENT_SCHEMA_VERSION = 1;
   const CURRENT_CATALOG_SYNC_VERSION = 3;
   const CURRENT_SETTINGS_SYNC_VERSION = 4;
