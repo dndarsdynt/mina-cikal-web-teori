@@ -106,7 +106,20 @@
   }
 
   function createSeed() {
-    return createDemoPreset();
+    return {
+      schemaVersion: 1,
+      settings: createDefaultSettings(),
+      shippingZones: createDefaultShippingZones(),
+      products: JSON.parse(JSON.stringify(BAK_CATALOG)),
+      catalogSyncVersion: 3,
+      settingsSyncVersion: 4,
+      customers: [],
+      cart: [],
+      orders: [],
+      reviews: [],
+      session: null,
+      geocodeCache: {}
+    };
   }
 
   const BAK_CATALOG = [

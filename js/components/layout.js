@@ -323,7 +323,7 @@
   });
 
   globalWindow.addEventListener('storage', event => {
-    if (event.key === 'mina_cikal_demo_v2') {
+    if (event.key === 'mina_cikal_demo_v3') {
       const activeEl = document.activeElement;
       if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
         return;
