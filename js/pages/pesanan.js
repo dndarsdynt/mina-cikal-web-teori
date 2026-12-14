@@ -43,6 +43,8 @@
 
   function getPaymentSummaryLabel(paymentStatus) {
     if (paymentStatus === 'paid') return 'Berhasil';
+    if (paymentStatus === 'awaiting_verification') return 'Menunggu Verifikasi';
+    if (paymentStatus === 'rejected') return 'Bukti Ditolak';
     if (paymentStatus === 'expired') return 'Kedaluwarsa';
     return 'Menunggu';
   }
@@ -104,8 +106,11 @@
 
     const counts = {
       all: allOrders.length,
-      unpaid: allOrders.filter(o => o.paymentStatus === 'pending' && o.orderStatus !== 'cancelled')
-        .length,
+      unpaid: allOrders.filter(
+        o =>
+          ['pending', 'awaiting_verification', 'rejected'].includes(o.paymentStatus) &&
+          o.orderStatus !== 'cancelled'
+      ).length,
       processing: allOrders.filter(
         o => o.paymentStatus === 'paid' && !['completed', 'cancelled'].includes(o.orderStatus)
       ).length,
@@ -134,7 +139,11 @@
 
   function filterOrdersByTab(allOrders, activeTab) {
     if (activeTab === 'unpaid') {
-      return allOrders.filter(o => o.paymentStatus === 'pending' && o.orderStatus !== 'cancelled');
+      return allOrders.filter(
+        o =>
+          ['pending', 'awaiting_verification', 'rejected'].includes(o.paymentStatus) &&
+          o.orderStatus !== 'cancelled'
+      );
     }
     if (activeTab === 'processing') {
       return allOrders.filter(
@@ -337,8 +346,15 @@
     const isCancelled = order.orderStatus === 'cancelled';
     const statusBadgeClass = ordersApi.getStatusBadgeClass(order.orderStatus);
     const statusLabel = getStatusLabel(order);
-    const payBadgeClass = order.paymentStatus === 'paid' ? 'badge--ok' : 'badge--warn';
-    const payLabel = order.paymentStatus === 'paid' ? 'Sudah Dibayar' : 'Belum Dibayar';
+    const payBadgeClass = ordersApi.getPaymentBadgeClass(order.paymentStatus);
+    const payLabel =
+      order.paymentStatus === 'paid'
+        ? 'Sudah Dibayar'
+        : order.paymentStatus === 'awaiting_verification'
+          ? 'Menunggu Verifikasi Admin'
+          : order.paymentStatus === 'rejected'
+            ? 'Bukti Ditolak'
+            : 'Belum Dibayar';
 
     const addressText = isDelivery
       ? format.address(order.deliveryAddress) || 'Alamat tujuan pengantaran'
@@ -363,10 +379,10 @@
     }
 
     const payButtonHtml =
-      order.paymentStatus === 'pending' && !isCancelled
+      ['pending', 'rejected', 'awaiting_verification'].includes(order.paymentStatus) && !isCancelled
         ? `<div class="order-pay-action">
              <a class="btn btn--primary btn--full" href="pembayaran.html?id=${encodeURIComponent(order.id)}">
-               Bayar Sekarang
+               ${order.paymentStatus === 'rejected' ? 'Unggah Ulang Bukti Transfer' : order.paymentStatus === 'awaiting_verification' ? 'Lihat / Perbarui Bukti Transfer' : 'Bayar Sekarang'}
              </a>
            </div>`
         : '';
